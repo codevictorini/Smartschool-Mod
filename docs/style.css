@@ -339,6 +339,61 @@ h2 {
 .about-card .eyebrow { margin-bottom: 6px; }
 .about-card p { font-size: 12px; color: var(--muted); }
 
+/* ── CONTACT FORMULIER ── */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 500px;
+  margin-top: 24px;
+}
+
+.contact-form label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  color: var(--ink);
+  outline: none;
+  transition: border-color .1s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--accent);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.contact-submit {
+  align-self: flex-start;
+  padding: 10px 20px;
+  background: var(--accent);
+  color: #fff;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  transition: background .1s;
+}
+
+.contact-submit:hover {
+  background: var(--accent-dark);
+}
+
 /* ── FOOTER ── */
 footer {
   padding: 24px 0;
