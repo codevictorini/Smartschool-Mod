@@ -6,7 +6,6 @@
   <title>Contact | Smartschool Mod</title>
   <link rel="icon" href="icons/icon48.png" />
   <link rel="stylesheet" href="style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <!-- NAV -->
@@ -36,26 +35,8 @@
   <section id="contact" class="alt">
     <div class="container">
       <p class="eyebrow">Contact</p>
-      <h2>Stuur een bericht</h2>
-      <p class="about-p">Heb je een vraag, suggestie of probleem met de extensie? Stuur hier een bericht.</p>
-      <p class="about-p">Je bericht wordt rechtstreeks opgeslagen zodat het kan worden gelezen. Deel hier geen wachtwoorden of andere gevoelige gegevens.</p>
-
-      <form id="contact-form" class="contact-form">
-        <div>
-          <label for="naam">Je naam</label>
-          <input type="text" id="naam" name="naam" placeholder="Bijv. Jan Janssens" minlength="1" maxlength="80" autocomplete="name" required />
-        </div>
-        <div>
-          <label for="bericht">Je bericht</label>
-          <textarea id="bericht" name="bericht" placeholder="Typ hier je vraag of opmerking..." minlength="1" maxlength="3000" required></textarea>
-        </div>
-        <div class="contact-honeypot" aria-hidden="true">
-          <label for="website">Website</label>
-          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
-        </div>
-        <button type="submit" class="contact-submit">Verstuur bericht</button>
-        <p id="form-status" role="status" aria-live="polite" style="font-size: 12px; font-weight: 600; margin-top: 8px;"></p>
-      </form>
+      <h2>Contact is tijdelijk niet beschikbaar</h2>
+      <p class="about-p">Het contactformulier kan op dit moment even niet worden gebruikt. Probeer het later opnieuw.</p>
     </div>
   </section>
 
@@ -70,42 +51,5 @@
       <p class="footer-note">Niet gelieerd aan Smartschool. Alle aanpassingen zijn lokaal en visueel.</p>
     </div>
   </footer>
-  <script>
-    const SUPABASE_URL = 'https://lpvfmhymbskdaivhnuap.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_DZhBOz5YwF8YT23zIfHfUg_K_RBMBLx';
-    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    const form = document.getElementById('contact-form');
-    const status = document.getElementById('form-status');
-    const submitButton = form.querySelector('button[type="submit"]');
-
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-
-      if (document.getElementById('website').value) return;
-      status.textContent = 'Bericht wordt verstuurd...';
-      status.style.color = '#6b7280';
-      submitButton.disabled = true;
-
-      try {
-        const { error } = await supabase
-          .from('contact_berichten')
-          .insert({
-            naam: document.getElementById('naam').value.trim(),
-            bericht: document.getElementById('bericht').value.trim()
-          });
-
-        if (error) throw error;
-        status.textContent = 'Je bericht is verstuurd. Bedankt!';
-        status.style.color = '#00804a';
-        form.reset();
-      } catch (error) {
-        console.error('Contactbericht kon niet worden verstuurd:', error);
-        status.textContent = 'Versturen lukt nu niet. Probeer het later opnieuw.';
-        status.style.color = '#d94000';
-      } finally {
-        submitButton.disabled = false;
-      }
-    });
-  </script>
 </body>
 </html>
