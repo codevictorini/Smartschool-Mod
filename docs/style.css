@@ -29,6 +29,11 @@ body > footer { flex-shrink: 0; }
 
 body > section { flex: 1 0 auto; }
 
+/* Keep the footer at the bottom when a page has little content. */
+body:has(#contact) { min-height: 100vh; }
+body:has(#contact) > #contact { flex: 1 0 auto; }
+body:has(#contact) > footer { margin-top: auto; }
+
 .container {
   max-width: 820px;
   margin: 0 auto;
