@@ -428,3 +428,15 @@ footer a:hover { color: #fff; }
   .nav-links a:not(.nav-icon) { display: none; }
   .feature-table td:nth-child(3) { display: none; }
 }
+
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.contact-submit:disabled {
+  opacity: .65;
+  cursor: wait;
+}
