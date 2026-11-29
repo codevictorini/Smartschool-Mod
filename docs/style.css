@@ -380,6 +380,10 @@ h2 {
   transition: border-color .1s;
 }
 
+.contact-honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.contact-status { min-height: 1.6em; color: var(--muted); font-size: 12px; }
+.contact-form button:disabled { opacity: .65; cursor: wait; }
+
 .contact-form input:focus,
 .contact-form textarea:focus {
   border-color: var(--accent);

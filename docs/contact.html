@@ -6,6 +6,8 @@
   <title>Contact | Smartschool Mod</title>
   <link rel="icon" href="icons/icon48.png" />
   <link rel="stylesheet" href="style.css" />
+  <script src="supabase-config.js" defer></script>
+  <script src="contact.js" defer></script>
 </head>
 <body>
   <!-- NAV -->
@@ -35,8 +37,17 @@
   <section id="contact" class="alt">
     <div class="container">
       <p class="eyebrow">Contact</p>
-      <h2>Contact is tijdelijk niet beschikbaar</h2>
-      <p class="about-p">Het contactformulier kan op dit moment even niet worden gebruikt. Probeer het later opnieuw.</p>
+      <h2>Stuur een bericht</h2>
+      <p class="about-p">Vragen, ideeën of een probleem? Stuur Victorini een bericht. Je bericht wordt via Supabase doorgestuurd naar Discord. Lees ook het <a href="privacy.html">privacybeleid</a>.</p>
+      <form class="contact-form" id="contact-form">
+        <label for="contact-name">Naam</label>
+        <input id="contact-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required />
+        <label for="contact-message">Bericht</label>
+        <textarea id="contact-message" name="message" rows="6" minlength="5" maxlength="1500" required></textarea>
+        <div class="contact-honeypot" aria-hidden="true"><label for="contact-company">Bedrijf</label><input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
+        <button class="install-btn" type="submit">Verstuur bericht</button>
+        <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
