@@ -38,10 +38,12 @@
     <div class="container">
       <p class="eyebrow">Contact</p>
       <h2>Stuur een bericht</h2>
-      <p class="about-p">Vragen, ideeën of een probleem? Stuur Victorini een bericht. Je bericht wordt via Supabase doorgestuurd naar Discord. Lees ook het <a href="privacy.html">privacybeleid</a>.</p>
+      <p class="about-p">Vragen, ideeën of een probleem? Stuur Victorini een bericht. Je naam en bericht worden via Supabase doorgestuurd naar Discord; je Discord-gebruikersnaam invullen is optioneel. Lees ook het <a href="privacy.html">privacybeleid</a>.</p>
       <form class="contact-form" id="contact-form">
         <label for="contact-name">Naam of bijnaam</label>
         <input id="contact-name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required />
+        <label for="contact-discord">Discord-gebruikersnaam (optioneel)</label>
+        <input id="contact-discord" name="discordUsername" type="text" maxlength="80" autocomplete="off" placeholder="bijvoorbeeld victorini" />
         <label for="contact-message">Bericht</label>
         <textarea id="contact-message" name="message" rows="6" minlength="5" maxlength="1500" required></textarea>
         <div class="contact-honeypot" aria-hidden="true"><label for="contact-company">Bedrijf</label><input id="contact-company" name="company" type="text" tabindex="-1" autocomplete="off" /></div>
