@@ -147,7 +147,7 @@ Deno.serve(async (request: Request): Promise<Response> => {
   }
 
   const source = typeof body.source === "string" ? body.source : "PuntKlik";
-  if (source !== "PuntKlik" && source !== "Smartschool Mod") {
+  if (source !== "PuntKlik" && source !== "Smartschool Mod" && source !== "Portfolio") {
     return jsonResponse(origin, 400, { error: "Ongeldige aanvraag." });
   }
 
