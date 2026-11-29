@@ -457,3 +457,9 @@ footer a:hover { color: #fff; }
   opacity: .65;
   cursor: wait;
 }
+
+/* Keep portfolio links quiet until hover while preserving clear keyboard focus. */
+.maker-link { color: inherit !important; text-decoration: none; }
+.maker-link:hover { text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 2px; }
+.maker-link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.by a strong { color: inherit; }
