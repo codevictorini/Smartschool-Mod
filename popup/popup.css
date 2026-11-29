@@ -176,6 +176,8 @@ header strong {
   letter-spacing: .01em;
 }
 .victorini-banner strong { color: var(--goud2); font-weight: 700; }
+.victorini-banner a { color: inherit; text-decoration: none; }
+.victorini-banner a:hover strong { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ════════════════════════════════
    TABS
