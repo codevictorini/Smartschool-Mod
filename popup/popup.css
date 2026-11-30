@@ -50,8 +50,8 @@ header strong {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
   border: 1px solid #c9cfe8;
   border-radius: 4px;
   background: #fff;
@@ -73,7 +73,7 @@ header strong {
 }
 .tab {
   flex: 1;
-  padding: 7px 4px;
+  padding: 10px 4px;
   background: none;
   border: none;
   border-bottom: 2px solid transparent;
@@ -273,9 +273,9 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
   background: #fff;
   color: var(--accent);
   border: 1px solid var(--accent);
-  padding: 4px 10px;
+  padding: 7px 12px;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   border-radius: 0;
@@ -305,7 +305,7 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: 7px 8px;
   white-space: nowrap;
 }
 .btn-link-danger:hover { text-decoration: underline; }
@@ -315,9 +315,9 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
   background: #fff;
   color: #c0392b;
   border: 1px solid #c0392b;
-  padding: 7px;
+  padding: 10px;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   border-radius: 0;
@@ -338,9 +338,9 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
   background: var(--accent);
   color: #fff;
   border: none;
-  padding: 9px;
+  padding: 12px;
   font-family: "Segoe UI", Arial, sans-serif;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   border-radius: 0;
@@ -361,7 +361,7 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
 .header-btns { display: flex; align-items: center; gap: 5px; }
 .btn-icon {
   display: flex; align-items: center; justify-content: center;
-  width: 28px; height: 28px; padding: 0;
+  width: 36px; height: 36px; padding: 0;
   border: 1px solid var(--line); border-radius: 4px;
   background: #fff; color: var(--ink); cursor: pointer;
   transition: color .12s, border-color .12s, background .12s;
@@ -373,5 +373,17 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
 }
 .victorini-banner a { color: inherit; text-decoration: none; }
 .victorini-banner a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 2px; }
-.btn-review { display: block; padding: 6px; color: var(--muted); font-size: 11px; text-align: center; text-decoration: none; }
-.btn-review:hover { color: var(--accent-dark); text-decoration: underline; }
+.btn-review {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  transition: color .12s, background .12s, border-color .12s;
+}
+.btn-review:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
