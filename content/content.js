@@ -311,6 +311,8 @@ function modApplyFakeCounters(settings) {
 
 let _smodPickActive = false;
 let _smodPickTarget = null;
+let _smodPickMode = "permanent";
+const _smodTemporarilyHidden = new Map();
 
 const _smodPickStyle = document.createElement("style");
 _smodPickStyle.id = "smod-pick-style";
@@ -360,8 +362,9 @@ function modBuildSelector(el) {
   return parts.join(" > ");
 }
 
-function modStartPick() {
+function modStartPick(mode = "permanent") {
   if (_smodPickActive) return;
+  _smodPickMode = mode === "temporary" ? "temporary" : "permanent";
   _smodPickActive = true;
   if (!document.getElementById("smod-pick-style")) {
     document.head.appendChild(_smodPickStyle);
@@ -401,8 +404,13 @@ function _smodPickClick(e) {
   const sel = modBuildSelector(target);
   modStopPick();
 
-  // Verberg het element direct — geen wachten op storage of CSS
-  target.style.setProperty("display", "none", "important");
+  // Verberg het element direct, zodat de klik meteen resultaat geeft.
+  modHideElementTemporarily(target);
+
+  if (_smodPickMode === "temporary") {
+    chrome.storage.local.set({ smod_picked_selector: sel });
+    return;
+  }
 
   // Sla op in storage en pas de hide-CSS aan voor persistentie
   chrome.storage.local.get(MOD_KEY, (data) => {
@@ -413,6 +421,32 @@ function _smodPickClick(e) {
     chrome.storage.local.set({ [MOD_KEY]: settings, smod_picked_selector: sel });
     modApplyHideElements(list);
   });
+}
+
+function modHideElementTemporarily(element) {
+  if (!_smodTemporarilyHidden.has(element)) {
+    _smodTemporarilyHidden.set(element, {
+      value: element.style.getPropertyValue("display"),
+      priority: element.style.getPropertyPriority("display"),
+    });
+  }
+  element.style.setProperty("display", "none", "important");
+}
+
+function modTemporarilyHideSelector(selector) {
+  let elements;
+  try { elements = [...document.querySelectorAll(selector)]; } catch { return 0; }
+  elements.forEach(modHideElementTemporarily);
+  return elements.length;
+}
+
+function modRestoreAllHidden() {
+  modApplyHideElements([]);
+  _smodTemporarilyHidden.forEach((style, element) => {
+    if (style.value) element.style.setProperty("display", style.value, style.priority);
+    else element.style.removeProperty("display");
+  });
+  _smodTemporarilyHidden.clear();
 }
 function _smodPickEsc(e) {
   if (e.key === "Escape") modStopPick();
@@ -472,7 +506,17 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     return true;
   }
   if (message.action === "startPick") {
-    modStartPick();
+    modStartPick(message.mode);
+    sendResponse({ ok: true });
+    return true;
+  }
+  if (message.action === "temporarilyHide") {
+    const count = modTemporarilyHideSelector(message.selector);
+    sendResponse({ ok: count > 0, count });
+    return true;
+  }
+  if (message.action === "restoreHidden") {
+    modRestoreAllHidden();
     sendResponse({ ok: true });
     return true;
   }

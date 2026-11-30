@@ -192,20 +192,57 @@ byId("hideSelector").addEventListener("keydown", (e) => { if (e.key === "Enter")
 
 function addHideSelector() {
   const sel = byId("hideSelector").value.trim();
-  if (!sel || state.hideElements.includes(sel)) return;
+  if (!sel) return;
   try { document.querySelector(sel); } catch {
     showStatus("Ongeldige CSS-selector.", "error"); return;
   }
+  if (byId("hideMode").value === "temporary") {
+    temporarilyHideSelector(sel);
+    byId("hideSelector").value = "";
+    return;
+  }
+  if (state.hideElements.includes(sel)) return;
   state.hideElements.push(sel);
   byId("hideSelector").value = "";
   renderHideList();
 }
+
+function temporarilyHideSelector(sel) {
+  chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+    if (!tabs[0]?.url?.includes("smartschool.be")) {
+      showStatus("Open eerst een Smartschool-pagina.", "error"); return;
+    }
+    chrome.tabs.sendMessage(tabs[0].id, { action: "temporarilyHide", selector: sel }, (response) => {
+      if (chrome.runtime.lastError || !response?.ok) {
+        showStatus("Element niet gevonden. Herlaad Smartschool en probeer opnieuw.", "error");
+        return;
+      }
+      showStatus("Tijdelijk verborgen tot je de pagina herlaadt.", "success");
+    });
+  });
+}
+
+byId("btnRestoreHidden").addEventListener("click", () => {
+  state.hideElements = [];
+  const savedState = JSON.parse(JSON.stringify(state));
+  chrome.storage.local.set({ [MOD_KEY]: savedState }, () => {
+    if (chrome.runtime.lastError) { showStatus("Herstellen is niet opgeslagen.", "error"); return; }
+    renderHideList();
+    chrome.tabs.query({ url: ["*://*.smartschool.be/*"] }, (tabs) => {
+      tabs.forEach((tab) => {
+        chrome.tabs.sendMessage(tab.id, { action: "restoreHidden" }, () => void chrome.runtime.lastError);
+      });
+      showStatus("Alle verborgen elementen zijn hersteld.", "success");
+    });
+  });
+});
 
 // ─── Element pikken ───────────────────────────────────────────────────────────
 
 let _pickPollTimer = null;
 
 byId("btnPickElement").addEventListener("click", () => {
+  const hideMode = byId("hideMode").value;
   chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
     if (!tabs[0]?.url?.includes("smartschool.be")) {
       showStatus("Open eerst een Smartschool-pagina.", "error"); return;
@@ -213,7 +250,7 @@ byId("btnPickElement").addEventListener("click", () => {
     // Wis eventuele vorige pick
     chrome.storage.local.remove("smod_picked_selector");
     // Zeg aan de content script dat pik-modus start
-    chrome.tabs.sendMessage(tabs[0].id, { action: "startPick" }, (resp) => {
+    chrome.tabs.sendMessage(tabs[0].id, { action: "startPick", mode: hideMode }, (resp) => {
       if (chrome.runtime.lastError || !resp?.ok) {
         showStatus("Herlaad de Smartschool-pagina.", "error"); return;
       }
@@ -228,7 +265,9 @@ byId("btnPickElement").addEventListener("click", () => {
           clearInterval(_pickPollTimer);
           byId("btnPickElement").textContent = "🎯 Klik op een element";
           byId("btnPickElement").classList.remove("actief");
-          if (!state.hideElements.includes(sel)) {
+          if (hideMode === "temporary") {
+            showStatus("Element tijdelijk verborgen tot je de pagina herlaadt.", "success");
+          } else if (!state.hideElements.includes(sel)) {
             state.hideElements.push(sel);
             renderHideList();
             showStatus("Element toegevoegd.", "success");

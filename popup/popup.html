@@ -176,11 +176,19 @@
 
       <p class="eyebrow">Elementen verbergen</p>
       <div id="hideList"></div>
+      <div class="hide-mode-row">
+        <label for="hideMode">Verbergen</label>
+        <select id="hideMode">
+          <option value="permanent">Altijd verbergen</option>
+          <option value="temporary">Tijdelijk verbergen (tot herladen)</option>
+        </select>
+      </div>
       <div class="hide-add-row">
         <input type="text" id="hideSelector" placeholder=".smsc_nav, #footer..." />
         <button class="btn-outline" id="btnAddHide">Voeg toe</button>
       </div>
       <button class="btn-pick" id="btnPickElement">🎯 Klik op een element</button>
+      <button class="btn-restore-hidden" id="btnRestoreHidden" type="button">Herstel alle verborgen elementen</button>
 
       <div class="danger-zone">
         <button class="btn-danger" id="btnReset">Alles resetten</button>
