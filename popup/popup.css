@@ -440,34 +440,3 @@ input[type="color"]:focus { border-color: var(--accent); outline: none; }
 }
 .btn-review:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
 
-.other-extensions {
-  margin-top: 12px;
-  padding-top: 9px;
-  border-top: 1px solid var(--line);
-}
-.other-extensions > p {
-  margin-bottom: 6px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
-}
-.promo-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.promo-tile {
-  min-width: 0;
-  min-height: 42px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 7px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 10px;
-  font-weight: 600;
-  line-height: 1.25;
-  text-decoration: none;
-  transition: border-color .12s, background .12s;
-}
-.promo-tile img { width: 26px; height: 26px; flex: 0 0 26px; object-fit: contain; }
-.promo-tile:hover { border-color: var(--accent); background: #fff5ef; }

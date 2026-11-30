@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Smartschool Mod",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Pas je Smartschool aan: verander je profielfoto, naam, thema en meer.",
   "icons": {
     "16": "icons/icon16.png",
