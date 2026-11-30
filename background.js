@@ -10,6 +10,9 @@ chrome.runtime.onInstalled.addListener(async (details) => {
 
   if (details.reason === 'install') {
     chrome.tabs.create({ url: 'https://codevictorini.github.io/Smartschool-Mod/' });
+  }
+
+  if (details.reason === 'install' || details.reason === 'update') {
     try {
       await fetch('https://bigrgdwgzlvjmafgodhe.supabase.co/functions/v1/extension-installed', {
         method: 'POST',
